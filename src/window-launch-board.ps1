@@ -1,0 +1,3 @@
+param([Parameter(Mandatory)] [string]$BoardPath,[switch]$Apply)
+if(-not(Test-Path $BoardPath)){throw "Не найден файл доски: $BoardPath"}; $board=Get-Content $BoardPath -Raw|ConvertFrom-Json; if(-not $board.apps){throw 'В доске нет массива apps.'}
+Write-Host "Предпросмотр доски: $($board.name)"; $board.apps|ForEach-Object{Write-Host " - $($_.path) $($_.arguments)"}; if(-not $Apply){Write-Host 'Добавьте -Apply для запуска.';exit}; foreach($app in $board.apps){if(Test-Path $app.path){Start-Process -FilePath $app.path -ArgumentList $app.arguments}else{Write-Warning "Не найдено: $($app.path)"}}; Write-Host 'Команды доски запущены.'

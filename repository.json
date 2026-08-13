@@ -1,0 +1,12 @@
+{
+  "repository": "window-launch-board",
+  "title": "Window Launch Board",
+  "description": "Запуск сохранённого набора приложений Windows из прозрачного JSON-профиля.",
+  "topics": [
+    "windows",
+    "powershell",
+    "automation",
+    "productivity",
+    "json"
+  ]
+}
